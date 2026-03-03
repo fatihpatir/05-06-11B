@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11-B Bilişim Portalı | Fatih PATIR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030712;
+            --panel: #0f172a;
+            --boss-neon: #f59e0b; /* Altın/Turuncu Neon */
+            --student-neon: #00f2ff; /* Siber Mavi Neon */
+            --text: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 20% 30%, #1e1b4b 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, #0f172a 0%, transparent 40%);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container { width: 100%; max-width: 1100px; }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 6px;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+
+        /* Senin Kartın - Işıl Işıl */
+        .boss-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid var(--boss-neon);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 60px;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .boss-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: #fff;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .boss-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--boss-neon);
+            letter-spacing: 3px;
+            display: block;
+            margin: 10px 0 25px 0;
+        }
+
+        /* Öğrenci Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .student-card {
+            background: var(--panel);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student-card:hover {
+            border-color: var(--student-neon);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+        }
+
+        .student-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: #fff;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        /* Butonlar */
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-boss {
+            background: var(--boss-neon);
+            color: #000;
+            padding: 12px 40px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+        }
+        .btn-boss:hover { 
+            background: #fff; 
+            box-shadow: 0 0 30px #fff;
+            transform: scale(1.05);
+        }
+
+        .btn-student {
+            color: var(--student-neon);
+            border: 1px solid var(--student-neon);
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        .btn-student:hover {
+            background: var(--student-neon);
+            color: #000;
+            box-shadow: 0 0 20px var(--student-neon);
+        }
+
+        .disabled {
+            border-color: #334155;
+            color: #334155;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.5;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <p style="color: var(--student-neon); letter-spacing: 5px; margin-bottom: 10px;">ANTALYA / KORKUTELİ</p>
+        <h1>11-B BİLİŞİM PORTALI</h1>
+    </header>
+
+    <div class="boss-card">
+        <h2 class="boss-name">FATİH PATIR</h2>
+        <span class="boss-title">Bilişim Teknolojileri Öğretmeni</span>
+        <a href="https://fatihpatir.github.io/web" target="_blank" class="btn btn-boss">KİŞİSEL PORTAL</a>
+    </div>
+
+    <div class="grid" id="portalGrid"></div>
+
+    <div class="footer">
+        NENE HATUN MESLEKİ VE TEKNİK ANADOLU LİSESİ © 2026
+    </div>
+</div>
+
+<script>
+    const data = [
+        {n: "HATİCE KURT", l: "https://haticekurt07.github.io/web"},
+        {n: "AYŞENAZ AYDEMİR", l: "https://aysenazaydemir.github.io/web"},
+        {n: "ASİYE KÖSE", l: "https://asiyekose.github.io/web"},
+        {n: "DÜRÜYE İVGİN", l: "https://duruyeivgin.github.io/web"},
+        {n: "ESRA ÇETİN", l: "https://esracetin07.github.io/web"},
+        {n: "CEREN KUZUCU", l: "https://cerenkuzucu.github.io/web"},
+        {n: "ZEHRA AKKANAT", l: "https://zerakkant.github.io/web"},
+        {n: "ZÜBEYDE ÖZ", l: ""}, {n: "BELİNAY YALÇIN", l: ""},
+        {n: "NEZİFE UYSAL", l: ""}, {n: "DUDU NAZ KENÇEL", l: ""},
+        {n: "AYŞE YILDIRIM", l: ""}, {n: "TUĞÇE KASAP", l: ""},
+        {n: "KADRİYE DOĞAN", l: ""}, {n: "ŞERİFE KARA", l: ""},
+        {n: "YASEMİN ÖZTÜRK", l: ""}
+    ];
+
+    const grid = document.getElementById('portalGrid');
+    data.forEach(s => {
+        const hasLink = s.l !== "";
+        grid.innerHTML += `
+            <div class="student-card">
+                <span class="student-name">${s.n}</span>
+                <a href="${hasLink ? s.l : '#'}" class="btn btn-student ${hasLink ? '' : 'disabled'}" target="_blank">
+                    ${hasLink ? 'PROJEYİ AÇ' : 'YÜKLENİYOR'}
+                </a>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
